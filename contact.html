@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact Us | CS Septic &amp; Services</title>
+  <meta name="description" content="Contact CS Septic &amp; Services for a free estimate. Licensed and insured septic repair, installation, and maintenance in Columbia, SC and across South Carolina.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Montserrat:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .page-hero { background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 100%); color: var(--white); padding: 140px 0 60px; text-align: center; }
+    .page-hero h1 { font-size: clamp(2rem, 5vw, 3rem); font-weight: 800; margin-bottom: 12px; }
+    .page-hero p { font-size: 1.1rem; color: rgba(255,255,255,0.8); }
+    .nav-links a.active { color: var(--orange); }
+    .contact-trust { display: flex; justify-content: center; gap: 40px; padding: 40px 0; background: var(--light-gray); flex-wrap: wrap; }
+    .contact-trust-item { text-align: center; }
+    .contact-trust-item h4 { font-size: 1rem; margin-bottom: 4px; }
+    .contact-trust-item p { font-size: 0.9rem; color: var(--medium-text); }
+  </style>
+</head>
+<body>
+
+  <nav class="nav" role="navigation">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo">CS Septic &amp; Services</a>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="index.html#why-us">About</a></li>
+        <li><a href="contact.html" class="active">Contact</a></li>
+      </ul>
+      <a href="tel:+15550100123" class="nav-phone">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        (555) 010-0123
+      </a>
+      <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <section class="page-hero">
+    <div class="container">
+      <h1>Get a Free Estimate</h1>
+      <p>We'll get back to you within 24 hours</p>
+    </div>
+  </section>
+
+  <section id="estimate" class="contact-section">
+    <div class="container">
+      <h2 class="contact-heading">Get a Free Estimate</h2>
+      <p class="contact-subtitle">Fill out the form below and we'll get back to you within 24 hours.</p>
+      <form class="contact-form" action="#" method="post">
+        <input type="text" name="name" placeholder="Your Name" required>
+        <input type="tel" name="phone" placeholder="Phone Number" required>
+        <select name="service">
+          <option value="">Select a Service</option>
+          <option value="septic-repair">Septic Repair</option>
+          <option value="new-septic-systems">New Septic Systems</option>
+          <option value="drain-fields">Drain Fields</option>
+          <option value="aerobic-systems">Aerobic Systems</option>
+          <option value="pumps-lift-stations">Pumps &amp; Lift Stations</option>
+          <option value="risers-lids">Risers &amp; Lids</option>
+        </select>
+        <textarea name="message" placeholder="Tell us about your project..." rows="5"></textarea>
+        <button type="submit" class="btn btn-orange">Request Free Estimate</button>
+      </form>
+    </div>
+  </section>
+
+  <section class="contact-trust">
+    <div class="contact-trust-item">
+      <h4>Licensed &amp; Insured</h4>
+      <p>Fully certified for your peace of mind</p>
+    </div>
+    <div class="contact-trust-item">
+      <h4>24/7 Emergency</h4>
+      <p><a href="tel:+15550100123">(555) 010-0123</a></p>
+    </div>
+    <div class="contact-trust-item">
+      <h4>Free Estimates</h4>
+      <p>No obligation, no hidden fees</p>
+    </div>
+  </section>
+
+  <footer class="footer" id="contact">
+    <div class="container">
+      <div class="footer-inner">
+        <div>
+          <h4>CS Septic &amp; Services</h4>
+          <p>Professional septic solutions for South Carolina homeowners and businesses. From repairs to full installations, we handle it all.</p>
+          <br>
+          <a href="tel:+15550100123" class="footer-phone">(555) 010-0123</a>
+          <p style="margin-top:8px">123 Palmetto Rd, Columbia, SC 29201</p>
+        </div>
+        <div>
+          <h4>Quick Links</h4>
+          <ul class="footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="index.html#why-us">About</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Services</h4>
+          <ul class="footer-links">
+            <li><a href="services.html">Septic Repair</a></li>
+            <li><a href="services.html">New Systems</a></li>
+            <li><a href="services.html">Drain Fields</a></li>
+            <li><a href="services.html">Aerobic Systems</a></li>
+            <li><a href="services.html">Pumps &amp; Lift Stations</a></li>
+            <li><a href="services.html">Risers &amp; Lids</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">&copy; 2024 CS Septic &amp; Services. All rights reserved.</div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
