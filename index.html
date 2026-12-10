@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CS Septic &amp; Services | South Carolina's Trusted Septic Experts</title>
+<meta name="description" content="Professional septic repair, installation, and maintenance in South Carolina. Call (555) 010-0123 for a free estimate.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Montserrat:wght@700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --navy: #1a2332;
+  --navy-light: #243044;
+  --orange: #e8720c;
+  --orange-hover: #d4680b;
+  --gold: #f4b942;
+  --white: #ffffff;
+  --light-gray: #f5f7fa;
+  --dark-text: #1a1a1a;
+  --medium-text: #555555;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+body { font-family: 'Inter', sans-serif; color: var(--dark-text); line-height: 1.6; }
+h1, h2, h3 { font-family: 'Montserrat', sans-serif; line-height: 1.2; }
+a { text-decoration: none; color: inherit; }
+img { max-width: 100%; }
+.container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+
+/* NAV */
+.nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+  background: transparent; transition: background .3s, box-shadow .3s;
+}
+.nav.scrolled {
+  background: rgba(26,35,50,0.95); backdrop-filter: blur(8px);
+  box-shadow: 0 2px 20px rgba(0,0,0,0.3);
+}
+.nav-inner {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 16px 20px; max-width: 1200px; margin: 0 auto;
+}
+.nav-logo { font-family: 'Montserrat', sans-serif; font-weight: 800; font-size: 1.1rem; color: var(--white); }
+.nav-links { display: flex; gap: 28px; list-style: none; }
+.nav-links a { color: rgba(255,255,255,0.85); font-size: 0.9rem; font-weight: 500; transition: color .2s; }
+.nav-links a:hover { color: var(--orange); }
+.nav-phone { color: var(--white); font-weight: 600; font-size: 0.95rem; display: flex; align-items: center; gap: 6px; }
+.nav-phone svg { width: 16px; height: 16px; }
+.nav-toggle { display: none; background: none; border: none; cursor: pointer; padding: 4px; }
+.nav-toggle span { display: block; width: 24px; height: 2px; background: var(--white); margin: 5px 0; transition: transform .3s, opacity .3s; }
+.nav-toggle.active span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.nav-toggle.active span:nth-child(2) { opacity: 0; }
+.nav-toggle.active span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+@media (max-width: 768px) {
+  .nav-toggle { display: block; }
+  .nav-links {
+    display: none; flex-direction: column; position: absolute; top: 100%; left: 0; right: 0;
+    background: rgba(26,35,50,0.98); padding: 20px; gap: 16px;
+  }
+  .nav-links.open { display: flex; }
+}
+
+/* HERO */
+.hero {
+  background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 50%, #1e2d40 100%);
+  color: var(--white); min-height: 100vh; display: flex; align-items: center;
+  padding: 100px 0 60px; text-align: center; position: relative; overflow: hidden;
+}
+.hero::before {
+  content: ''; position: absolute; inset: 0;
+  background: radial-gradient(ellipse at 30% 20%, rgba(232,114,12,0.08) 0%, transparent 60%),
+              radial-gradient(ellipse at 70% 80%, rgba(36,48,68,0.5) 0%, transparent 60%);
+}
+.hero-inner { position: relative; z-index: 1; }
+.hero h1 { font-size: clamp(2.2rem, 6vw, 4rem); font-weight: 800; margin-bottom: 12px; }
+.hero .tagline { font-size: clamp(1rem, 2.5vw, 1.35rem); color: rgba(255,255,255,0.8); margin-bottom: 24px; }
+.hero-phone {
+  display: inline-block; font-family: 'Montserrat', sans-serif; font-weight: 800;
+  font-size: clamp(1.8rem, 5vw, 3rem); color: var(--orange); margin-bottom: 20px;
+  transition: color .2s;
+}
+.hero-phone:hover { color: var(--gold); }
+.hero-content-row { display: flex; align-items: center; justify-content: center; gap: 16px; flex-wrap: wrap; margin-bottom: 28px; }
+@media (max-width: 640px) { .hero-content-row { flex-direction: column; gap: 12px; } }
+
+.reviews-badge {
+  display: inline-flex; align-items: center; gap: 10px;
+  background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.15);
+  border-radius: 50px; padding: 10px 20px; margin-bottom: 28px;
+}
+.reviews-badge svg.google-g { width: 22px; height: 22px; }
+.reviews-stars { display: flex; gap: 2px; }
+.reviews-stars svg { width: 18px; height: 18px; fill: var(--gold); }
+.reviews-text { font-size: 0.9rem; color: rgba(255,255,255,0.9); font-weight: 500; }
+
+.btn {
+  display: inline-block; padding: 16px 36px; border-radius: 8px; font-weight: 700;
+  font-size: 1.05rem; transition: background .2s, transform .15s; cursor: pointer; border: none;
+}
+.btn-orange { background: var(--orange); color: var(--white); }
+.btn-orange:hover { background: var(--orange-hover); transform: translateY(-2px); }
+.btn-lg { padding: 18px 48px; font-size: 1.15rem; }
+
+/* SERVICES */
+.services { padding: 80px 0; background: var(--white); }
+.section-title { text-align: center; font-size: clamp(1.6rem, 4vw, 2.4rem); margin-bottom: 12px; }
+.section-subtitle { text-align: center; color: var(--medium-text); font-size: 1.05rem; margin-bottom: 48px; }
+.services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+.service-card {
+  background: var(--white); border: 1px solid #e8ecf1; border-radius: 12px;
+  padding: 36px 28px; text-align: center; transition: transform .25s, box-shadow .25s;
+}
+.service-card:hover { transform: translateY(-6px); box-shadow: 0 12px 36px rgba(0,0,0,0.1); }
+.service-icon {
+  width: 64px; height: 64px; border-radius: 50%; background: var(--light-gray);
+  display: flex; align-items: center; justify-content: center; margin: 0 auto 20px;
+}
+.service-icon svg { width: 28px; height: 28px; stroke: var(--orange); fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.service-card h3 { font-size: 1.15rem; margin-bottom: 10px; }
+.service-card p { color: var(--medium-text); font-size: 0.92rem; line-height: 1.6; }
+
+@media (max-width: 1024px) { .services-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 640px) {
+  .services-grid { grid-template-columns: 1fr; }
+  .services { padding: 48px 0; }
+}
+
+/* WHY CHOOSE US */
+.trust { padding: 80px 0; background: var(--light-gray); }
+.trust-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px; }
+.trust-item { text-align: center; }
+.trust-icon {
+  width: 56px; height: 56px; border-radius: 50%; background: var(--navy);
+  display: flex; align-items: center; justify-content: center; margin: 0 auto 16px;
+}
+.trust-icon svg { width: 24px; height: 24px; stroke: var(--orange); fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.trust-item h3 { font-size: 1rem; margin-bottom: 6px; }
+.trust-item p { color: var(--medium-text); font-size: 0.88rem; }
+
+@media (max-width: 1024px) { .trust-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 640px) { .trust { padding: 48px 0; } .trust-grid { grid-template-columns: repeat(2, 1fr); gap: 20px; } }
+
+/* CTA BANNER */
+.cta-banner { background: var(--orange); color: var(--white); padding: 60px 0; text-align: center; }
+.cta-banner h2 { font-size: clamp(1.4rem, 4vw, 2.2rem); margin-bottom: 8px; color: var(--white); }
+.cta-banner h2::after { display: none; }
+.cta-banner p { font-size: 1.05rem; margin-bottom: 20px; opacity: 0.9; }
+.btn-white { background: var(--white); color: var(--orange); font-weight: 700; }
+.btn-white:hover { background: #f0f0f0; transform: translateY(-2px); }
+
+/* FOOTER */
+.footer { background: var(--navy); color: rgba(255,255,255,0.7); padding: 48px 0 24px; }
+.footer-inner { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 40px; margin-bottom: 32px; }
+.footer h4 { color: var(--white); font-family: 'Montserrat', sans-serif; font-size: 1.05rem; margin-bottom: 16px; }
+.footer p { font-size: 0.9rem; line-height: 1.7; }
+.footer-links { list-style: none; }
+.footer-links li { margin-bottom: 10px; }
+.footer-links a { font-size: 0.9rem; transition: color .2s; }
+.footer-links a:hover { color: var(--orange); }
+.footer-phone { color: var(--orange); font-weight: 600; font-size: 1.1rem; }
+.footer-bottom { border-top: 1px solid rgba(255,255,255,0.1); padding-top: 20px; text-align: center; font-size: 0.85rem; }
+
+@media (max-width: 768px) { .footer-inner { grid-template-columns: 1fr; gap: 28px; } }
+
+/* SECTION TITLE ACCENT */
+.section-title::after {
+  content: '';
+  display: block;
+  width: 60px;
+  height: 3px;
+  background: var(--orange);
+  margin: 16px auto 0;
+  border-radius: 2px;
+}
+
+/* TESTIMONIALS */
+.testimonials { background: var(--white); padding: 80px 0; }
+.testimonials-inner { max-width: 1140px; margin: 0 auto; padding: 0 24px; }
+.testimonials-title { margin: 0 0 12px; text-align: center; font-size: 2rem; line-height: 1.2; }
+.testimonials-title::after { content: ''; display: block; width: 60px; height: 3px; background: var(--orange); margin: 16px auto 0; border-radius: 2px; }
+.testimonials-subtitle { margin: 0 auto 48px; max-width: 620px; text-align: center; font-size: 1rem; line-height: 1.6; color: var(--medium-text); }
+.testimonials-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+.testimonial-card {
+  background: var(--white); border-radius: 14px; padding: 32px 28px;
+  box-shadow: 0 10px 28px rgba(16,42,67,0.08); transition: transform .25s, box-shadow .25s;
+  display: flex; flex-direction: column;
+}
+.testimonial-card:hover { transform: translateY(-6px); box-shadow: 0 16px 36px rgba(16,42,67,0.14); }
+.testimonial-stars { color: var(--gold); font-size: 1.15rem; letter-spacing: 2px; margin-bottom: 16px; }
+.testimonial-text { margin: 0 0 22px; font-style: italic; font-size: 1rem; line-height: 1.7; color: var(--medium-text); }
+.testimonial-name { margin: auto 0 0; font-weight: 700; font-size: 0.98rem; color: var(--dark-text); }
+@media (max-width: 900px) { .testimonials-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 640px) { .testimonials { padding: 56px 0; } .testimonials-grid { grid-template-columns: 1fr; gap: 20px; } }
+
+/* SERVICE AREA */
+.service-area { background: var(--navy); color: var(--white); padding: 60px 0; text-align: center; }
+.service-area svg { display: block; margin: 0 auto; }
+.service-area h2 { font-size: 1.8rem; margin: 16px 0 12px; color: var(--white); }
+.service-area h2::after { background: var(--orange); display: none; }
+.service-area p { opacity: 0.8; font-size: 1.05rem; letter-spacing: 0.5px; }
+
+/* CONTACT FORM */
+.contact-section { background: var(--white); padding: 80px 0; }
+.contact-heading { font-size: 2.25rem; font-weight: 700; text-align: center; margin: 0 0 12px; }
+.contact-heading::after { content: ''; display: block; width: 60px; height: 3px; background: var(--orange); margin: 16px auto 0; border-radius: 2px; }
+.contact-subtitle { font-size: 1.05rem; color: var(--medium-text); text-align: center; margin: 0 0 40px; }
+.contact-form { max-width: 640px; margin: 0 auto; }
+.contact-form input, .contact-form select, .contact-form textarea {
+  width: 100%; padding: 14px 18px; border: 1px solid #d1d5db; border-radius: 8px;
+  font-size: 1rem; font-family: 'Inter', sans-serif; margin-bottom: 16px; background: var(--white); color: var(--dark-text);
+}
+.contact-form select {
+  appearance: none; -webkit-appearance: none;
+  background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%234b5563' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-position: right 16px center; background-size: 18px; padding-right: 46px;
+}
+.contact-form textarea { resize: vertical; min-height: 120px; }
+.contact-form input:focus, .contact-form select:focus, .contact-form textarea:focus {
+  border-color: var(--orange); outline: none; box-shadow: 0 0 0 3px rgba(232,114,12,0.15);
+}
+.contact-form .btn { display: block; width: 100%; }
+.contact-form .btn-orange:hover { background: var(--orange-hover); }
+.contact-form .btn-orange:active { transform: translateY(1px); }
+
+/* ANIMATIONS */
+.reveal { opacity: 0; transform: translateY(24px); transition: opacity .6s ease, transform .6s ease; }
+.reveal.visible { opacity: 1; transform: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .reveal { opacity: 1; transform: none; transition: none; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav" role="navigation">
+  <div class="nav-inner">
+    <a href="#home" class="nav-logo">CS Septic &amp; Services</a>
+    <ul class="nav-links">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#why-us">About</a></li>
+      <li><a href="#estimate">Contact</a></li>
+    </ul>
+    <a href="tel:+15550100123" class="nav-phone">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+      (555) 010-0123
+    </a>
+    <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<header class="hero" id="home">
+  <div class="container hero-inner">
+    <h1>CS Septic &amp; Services</h1>
+    <p class="tagline">South Carolina's Trusted Septic Experts</p>
+    <div class="hero-content-row">
+      <a href="tel:+15550100123" class="hero-phone">(555) 010-0123</a>
+      <div class="reviews-badge">
+        <svg class="google-g" viewBox="0 0 48 48" aria-hidden="true">
+          <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/>
+          <path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/>
+          <path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/>
+          <path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/>
+        </svg>
+        <div class="reviews-stars">
+          <svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z"/></svg>
+        </div>
+        <span class="reviews-text">5.0 (127 Reviews)</span>
+      </div>
+    </div>
+    <a href="tel:+15550100123" class="btn btn-orange btn-lg">Call Now &mdash; Free Estimates</a>
+  </div>
+</header>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+  <div class="container">
+    <h2 class="section-title reveal">Our Services</h2>
+    <p class="section-subtitle reveal">Complete septic solutions for homes and businesses across South Carolina</p>
+    <div class="services-grid">
+      <div class="service-card reveal">
+        <div class="service-icon">
+          <svg viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+        </div>
+        <h3>Septic Repair</h3>
+        <p>Fast diagnosis and repair for failing or damaged septic systems. We fix it right the first time.</p>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-icon">
+          <svg viewBox="0 0 24 24"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M9.5 21v-5.5h5V21"/></svg>
+        </div>
+        <h3>New Septic Systems</h3>
+        <p>Complete design and installation of new septic systems for residential and commercial properties.</p>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-icon">
+          <svg viewBox="0 0 24 24"><path d="M2 7q2.5-3 5 0t5 0 5 0 5 0"/><path d="M2 12q2.5-3 5 0t5 0 5 0 5 0"/><path d="M2 17q2.5-3 5 0t5 0 5 0 5 0"/></svg>
+        </div>
+        <h3>Drain Fields</h3>
+        <p>Expert drain field installation, repair, and replacement to keep your system flowing.</p>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-icon">
+          <svg viewBox="0 0 24 24"><path d="M9.59 4.59A2 2 0 1 1 11 8H2m10.59 11.41A2 2 0 1 0 14 16H2m15.73-8.27A2.5 2.5 0 1 1 19.5 12H2"/></svg>
+        </div>
+        <h3>Aerobic Systems</h3>
+        <p>Installation and maintenance of aerobic treatment systems for superior wastewater processing.</p>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-icon">
+          <svg viewBox="0 0 24 24"><path d="M12 19V5"/><path d="M5 12l7-7 7 7"/><circle cx="12" cy="21" r="1"/><path d="M8 21h8"/></svg>
+        </div>
+        <h3>Pumps &amp; Lift Stations</h3>
+        <p>Reliable pump and lift station services to keep your septic system running efficiently.</p>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-icon">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M8 12h8"/><path d="M12 8v8"/></svg>
+        </div>
+        <h3>Risers &amp; Lids</h3>
+        <p>Upgrade to accessible risers and lids for easier septic maintenance and inspections.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials">
+  <div class="testimonials-inner">
+    <h2 class="testimonials-title">What Our Customers Say</h2>
+    <p class="testimonials-subtitle">Trusted by homeowners across the region for honest, reliable septic service.</p>
+    <div class="testimonials-grid">
+      <article class="testimonial-card reveal">
+        <div class="testimonial-stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+        <p class="testimonial-text">"Called CS Septic when our drain field failed. They were out the same day and had it fixed by the next morning. Couldn't ask for better service."</p>
+        <p class="testimonial-name">Bobby T.</p>
+      </article>
+      <article class="testimonial-card reveal">
+        <div class="testimonial-stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+        <p class="testimonial-text">"Professional from start to finish. They installed our new septic system and explained every step. Fair pricing too."</p>
+        <p class="testimonial-name">Linda M.</p>
+      </article>
+      <article class="testimonial-card reveal">
+        <div class="testimonial-stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+        <p class="testimonial-text">"Emergency call on a Sunday and they still showed up within the hour. These guys are the real deal. Highly recommend."</p>
+        <p class="testimonial-name">James R.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- WHY CHOOSE US -->
+<section class="trust" id="why-us">
+  <div class="container">
+    <h2 class="section-title reveal">Why Choose CS Septic?</h2>
+    <p class="section-subtitle reveal">Trusted by homeowners across the Midlands</p>
+    <div class="trust-grid">
+      <div class="trust-item reveal">
+        <div class="trust-icon">
+          <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        </div>
+        <h3>Licensed &amp; Insured</h3>
+        <p>Fully licensed, bonded, and insured for your peace of mind.</p>
+      </div>
+      <div class="trust-item reveal">
+        <div class="trust-icon">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+        </div>
+        <h3>24/7 Emergency Service</h3>
+        <p>Septic emergencies don't wait. Neither do we.</p>
+      </div>
+      <div class="trust-item reveal">
+        <div class="trust-icon">
+          <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        </div>
+        <h3>Serving the Midlands 15+ Years</h3>
+        <p>Deep roots in the community and the knowledge that comes with experience.</p>
+      </div>
+      <div class="trust-item reveal">
+        <div class="trust-icon">
+          <svg viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="M22 4L12 14.01l-3-3"/></svg>
+        </div>
+        <h3>100% Satisfaction Guaranteed</h3>
+        <p>We stand behind every job. Your satisfaction is our reputation.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICE AREA -->
+<section class="service-area reveal">
+  <div class="container">
+    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+      <circle cx="12" cy="10" r="3"></circle>
+    </svg>
+    <h2 class="section-title">Proudly Serving the Greater Midlands</h2>
+    <p>Columbia &middot; Lexington &middot; Irmo &middot; Chapin &middot; Blythewood &middot; Elgin &middot; Camden &middot; Newberry &middot; and surrounding areas</p>
+  </div>
+</section>
+
+<!-- CTA BANNER -->
+<section class="cta-banner">
+  <div class="container">
+    <h2>Septic Problems? Don't Wait &mdash; Call Today!</h2>
+    <p>Free estimates for all residential and commercial septic services.</p>
+    <a href="tel:+15550100123" class="btn btn-white">(555) 010-0123 &mdash; Call Now</a>
+  </div>
+</section>
+
+<!-- CONTACT FORM -->
+<section id="estimate" class="contact-section">
+  <div class="container">
+    <h2 class="contact-heading">Get a Free Estimate</h2>
+    <p class="contact-subtitle">Fill out the form below and we'll get back to you within 24 hours.</p>
+    <form class="contact-form" action="#" method="post">
+      <input type="text" name="name" placeholder="Your Name" required>
+      <input type="tel" name="phone" placeholder="Phone Number" required>
+      <select name="service">
+        <option value="">Select a Service</option>
+        <option value="septic-repair">Septic Repair</option>
+        <option value="new-septic-systems">New Septic Systems</option>
+        <option value="drain-fields">Drain Fields</option>
+        <option value="aerobic-systems">Aerobic Systems</option>
+        <option value="pumps-lift-stations">Pumps &amp; Lift Stations</option>
+        <option value="risers-lids">Risers &amp; Lids</option>
+      </select>
+      <textarea name="message" placeholder="Tell us about your project..." rows="5"></textarea>
+      <button type="submit" class="btn btn-orange">Request Free Estimate</button>
+    </form>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer" id="contact">
+  <div class="container">
+    <div class="footer-inner">
+      <div>
+        <h4>CS Septic &amp; Services</h4>
+        <p>Professional septic solutions for South Carolina homeowners and businesses. From repairs to full installations, we handle it all.</p>
+        <br>
+        <a href="tel:+15550100123" class="footer-phone">(555) 010-0123</a>
+        <p style="margin-top:8px">123 Palmetto Rd, Columbia, SC 29201</p>
+      </div>
+      <div>
+        <h4>Quick Links</h4>
+        <ul class="footer-links">
+          <li><a href="#home">Home</a></li>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#why-us">About</a></li>
+          <li><a href="#estimate">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Services</h4>
+        <ul class="footer-links">
+          <li><a href="#services">Septic Repair</a></li>
+          <li><a href="#services">New Systems</a></li>
+          <li><a href="#services">Drain Fields</a></li>
+          <li><a href="#services">Aerobic Systems</a></li>
+          <li><a href="#services">Pumps &amp; Lift Stations</a></li>
+          <li><a href="#services">Risers &amp; Lids</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      &copy; 2024 CS Septic &amp; Services. All rights reserved.
+    </div>
+  </div>
+</footer>
+
+<script>
+const nav = document.querySelector('.nav');
+const toggle = document.querySelector('.nav-toggle');
+const links = document.querySelector('.nav-links');
+
+window.addEventListener('scroll', () => {
+  nav.classList.toggle('scrolled', window.scrollY > 20);
+}, { passive: true });
+
+toggle.addEventListener('click', () => {
+  const open = links.classList.toggle('open');
+  toggle.setAttribute('aria-expanded', String(open));
+  toggle.classList.toggle('active', open);
+});
+
+links.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+  links.classList.remove('open');
+  toggle.classList.remove('active');
+  toggle.setAttribute('aria-expanded', 'false');
+}));
+
+// Scroll-triggered reveal
+const reveals = document.querySelectorAll('.reveal');
+if ('IntersectionObserver' in window) {
+  const io = new IntersectionObserver((entries, obs) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); }
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -60px 0px' });
+  reveals.forEach((el, i) => { el.style.transitionDelay = (i % 3) * 0.1 + 's'; io.observe(el); });
+} else {
+  reveals.forEach(el => el.classList.add('visible'));
+}
+</script>
+</body>
+</html>
