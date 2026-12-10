@@ -44,6 +44,7 @@ img { max-width: 100%; }
 
 @media (max-width: 768px) {
   .nav-toggle { display: block; }
+  .nav-logo { font-size: 0.85rem; max-width: 130px; }
   .nav-links {
     display: none; flex-direction: column; position: absolute; top: 100%; left: 0; right: 0;
     background: rgba(26,35,50,0.98); padding: 20px; gap: 16px;
