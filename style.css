@@ -30,7 +30,7 @@ img { max-width: 100%; }
   display: flex; align-items: center; justify-content: space-between;
   padding: 16px 20px; max-width: 1200px; margin: 0 auto;
 }
-.nav-logo { font-family: 'Montserrat', sans-serif; font-weight: 800; font-size: 1.1rem; color: var(--white); }
+.nav-logo { font-family: 'Montserrat', sans-serif; font-weight: 800; font-size: 1.1rem; color: var(--white); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 160px; }
 .nav-links { display: flex; gap: 28px; list-style: none; }
 .nav-links a { color: rgba(255,255,255,0.85); font-size: 0.9rem; font-weight: 500; transition: color .2s; }
 .nav-links a:hover { color: var(--orange); }
